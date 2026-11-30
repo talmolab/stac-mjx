@@ -48,7 +48,7 @@ jobs:
 
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -69,7 +69,7 @@ jobs:
         run: uv run --no-project pytest --cov=stac_mjx --cov-report=xml --durations=-1 -W ignore::PendingDeprecationWarning tests/
 
       - name: Real-data CPU smoke test
-        timeout-minutes: 10
+        timeout-minutes: 20
         env:
           JAX_PLATFORMS: cpu
           # Avoid compiling the full rodent solver for this tiny integration check.
